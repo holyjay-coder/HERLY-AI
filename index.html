@@ -1,1 +1,325 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d0b">
+<title>HERLY AI | By HOLY TECH</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #080d0b;
+  color: #f2f7f3;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  height: 70px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #1b3026;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  background: #0b3322;
+  color: #35e58b;
+  padding: 10px 13px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.logo h2 {
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: #35e58b;
+}
+
+.status {
+  color: #35e58b;
+  font-size: 12px;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 35px 18px;
+}
+
+.welcome {
+  text-align: center;
+  margin: 50px 0 35px;
+}
+
+.welcome .symbol {
+  font-size: 43px;
+  color: #35e58b;
+}
+
+.welcome h1 {
+  font-size: clamp(30px, 7vw, 43px);
+  margin: 12px 0;
+}
+
+.welcome h1 span {
+  color: #35e58b;
+}
+
+.welcome p {
+  color: #91a49a;
+  line-height: 1.7;
+}
+
+.suggestions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 30px 0;
+}
+
+.suggestion {
+  background: #101a14;
+  border: 1px solid #253a2d;
+  padding: 17px;
+  border-radius: 13px;
+  color: #dce9e0;
+  cursor: pointer;
+  text-align: left;
+  line-height: 1.5;
+}
+
+.suggestion:hover {
+  border-color: #35e58b;
+}
+
+.chat {
+  min-height: 150px;
+  padding-bottom: 20px;
+}
+
+.message {
+  background: #11251a;
+  border: 1px solid #254a35;
+  padding: 15px;
+  border-radius: 14px;
+  margin: 15px 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.message.user {
+  background: #173b28;
+  margin-left: 12%;
+}
+
+.message strong {
+  color: #35e58b;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.input-area {
+  position: sticky;
+  bottom: 0;
+  background: #080d0b;
+  padding: 12px 0 18px;
+}
+
+.input-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #111a14;
+  border: 1px solid #2a4935;
+  border-radius: 15px;
+  padding: 10px;
+}
+
+.input-box textarea {
+  flex: 1;
+  background: transparent;
+  color: white;
+  border: none;
+  outline: none;
+  resize: none;
+  min-height: 42px;
+  padding: 12px 5px;
+  font-size: 15px;
+}
+
+.input-box button {
+  background: #21b96d;
+  color: #06150c;
+  border: none;
+  padding: 13px 17px;
+  border-radius: 11px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.notice {
+  color: #819188;
+  text-align: center;
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #718078;
+  font-size: 12px;
+  border-top: 1px solid #1b3026;
+}
+
+footer span {
+  color: #35e58b;
+}
+
+@media(max-width: 480px) {
+  main { padding: 20px 14px; }
+  .welcome { margin: 35px 0; }
+  .suggestions { grid-template-columns: 1fr; }
+  .logo h2 { font-size: 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">H</div>
+    <h2>HERLY <span>AI</span></h2>
+  </div>
+  <div class="status">● Prototype</div>
+</header>
+
+<main>
+
+  <section class="welcome" id="welcome">
+    <div class="symbol">✦</div>
+    <h1>Meet <span>HERLY AI</span></h1>
+    <p>Your intelligent assistant for learning,
+    creativity, technology and everyday life.</p>
+    <p style="margin-top:15px;color:#35e58b">
+      Intelligence for Everyone.
+    </p>
+  </section>
+
+  <section class="suggestions" id="suggestions">
+    <button class="suggestion"
+      onclick="useSuggestion('Teach me something new today')">
+      📚 Learn something new
+    </button>
+
+    <button class="suggestion"
+      onclick="useSuggestion('Help me start a business')">
+      💡 Business ideas
+    </button>
+
+    <button class="suggestion"
+      onclick="useSuggestion('Help me understand artificial intelligence')">
+      🧠 Explore AI
+    </button>
+
+    <button class="suggestion"
+      onclick="useSuggestion('Help me write a professional document')">
+      ✍️ Writing assistant
+    </button>
+  </section>
+
+  <section class="chat" id="chat"></section>
+
+  <section class="input-area">
+    <div class="input-box">
+      <textarea id="message"
+        placeholder="Ask HERLY AI anything..."
+        rows="1"></textarea>
+
+      <button onclick="sendMessage()">Send</button>
+    </div>
+    <p class="notice">
+      HERLY AI early prototype. AI connection is not yet enabled.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  HERLY AI <span>by HOLY TECH</span> · 2026
+</footer>
+
+<script>
+const chat = document.getElementById("chat");
+const input = document.getElementById("message");
+
+function useSuggestion(text) {
+  input.value = text;
+  sendMessage();
+}
+
+function addMessage(sender, text, type) {
+  const message = document.createElement("div");
+  message.className = "message " + type;
+
+  const heading = document.createElement("strong");
+  heading.textContent = sender;
+
+  const content = document.createElement("div");
+  content.textContent = text;
+
+  message.appendChild(heading);
+  message.appendChild(content);
+  chat.appendChild(message);
+}
+
+function sendMessage() {
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  document.getElementById("welcome").style.display = "none";
+  document.getElementById("suggestions").style.display = "none";
+
+  addMessage("You", text, "user");
+
+  addMessage(
+    "HERLY AI",
+    "Thank you for trying HERLY AI! Our AI intelligence engine is currently under development. Your message interface is working, and we are preparing the connection to our own language model.",
+    "assistant"
+  );
+
+  input.value = "";
+}
+
+input.addEventListener("keydown", function(event) {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
+  }
+});
+</script>
+
+</body>
+</html>
+
